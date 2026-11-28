@@ -1,32 +1,25 @@
 package strategy;
 
-
 import enumerations.EDeplacement;
 import exceptions.DeplacementException;
-import interfaces.IDeplacements;
+import interfaces.IDeplacement;
 import interfaces.IRobot;
 
-import static enumerations.EDirection.*;
+import static enumerations.EDirection.EAST;
+import static enumerations.EDirection.NORTH;
+import static enumerations.EDirection.SOUTH;
+import static enumerations.EDirection.WEST;
 
-//on gere les deplacements relatifs a la tondeuse
-//on recupere la gestion des deplacements qui etait initiallement dans RobotManager
-public class DeplacementTondeuse implements IDeplacements {
+public class DeplacementTondeuse implements IDeplacement {
 
+    private final IRobot tondeuse;
 
-    private IRobot tondeuse;
-
-    @Override
-    public void deplacer(IRobot tondeuse){
-
-
+    public DeplacementTondeuse(IRobot tondeuse) {
+        this.tondeuse = tondeuse;
     }
 
     @Override
-    public EDeplacement choisirPositionSuivante(IRobot tondeuse){
-
-    };
-
-    public void deplacement(EDeplacement deplacement) throws DeplacementException {
+    public void executer(EDeplacement deplacement) throws DeplacementException {
         switch (deplacement) {
             case A:
                 deplacerEnAvant();
@@ -43,18 +36,18 @@ public class DeplacementTondeuse implements IDeplacements {
     }
 
     private void deplacerADroite() {
-        switch (this.tondeuse.getSens()) {
+        switch (tondeuse.getSens()) {
             case NORTH:
-                this.tondeuse.setSens(EAST);
+                tondeuse.setSens(EAST);
                 break;
             case EAST:
-                this.tondeuse.setSens(SOUTH);
+                tondeuse.setSens(SOUTH);
                 break;
             case WEST:
-                this.tondeuse.setSens(NORTH);
+                tondeuse.setSens(NORTH);
                 break;
             case SOUTH:
-                this.tondeuse.setSens(WEST);
+                tondeuse.setSens(WEST);
                 break;
             default:
                 break;
@@ -62,18 +55,18 @@ public class DeplacementTondeuse implements IDeplacements {
     }
 
     private void deplacerAGauche() {
-        switch (this.tondeuse.getSens()) {
+        switch (tondeuse.getSens()) {
             case NORTH:
-                this.tondeuse.setSens(WEST);
+                tondeuse.setSens(WEST);
                 break;
             case EAST:
-                this.tondeuse.setSens(NORTH);
+                tondeuse.setSens(NORTH);
                 break;
             case WEST:
-                this.tondeuse.setSens(SOUTH);
+                tondeuse.setSens(SOUTH);
                 break;
             case SOUTH:
-                this.tondeuse.setSens(EAST);
+                tondeuse.setSens(EAST);
                 break;
             default:
                 break;
@@ -81,27 +74,28 @@ public class DeplacementTondeuse implements IDeplacements {
     }
 
     private void deplacerEnAvant() throws DeplacementException {
-        int x = this.tondeuse.getCaseFinale().getX();
-        int y = this.tondeuse.getCaseFinale().getY();
-        switch (this.tondeuse.getSens()) {
+        int x = tondeuse.getCaseFinale().getX();
+        int y = tondeuse.getCaseFinale().getY();
+        switch (tondeuse.getSens()) {
             case NORTH:
-                y = y - 1;
+                y--;
                 break;
             case EAST:
-                x = x + 1;
+                x++;
                 break;
             case WEST:
-                x = x - 1;
+                x--;
                 break;
             case SOUTH:
-                y = y + 1;
+                y++;
                 break;
             default:
                 break;
         }
+
         try {
-            this.tondeuse.setCaseFinale(this.tondeuse.getGrille().getCase(x, y));
-        } catch (Exception e) {
+            tondeuse.setCaseFinale(tondeuse.getGrille().getCase(x, y));
+        } catch (IndexOutOfBoundsException e) {
             throw new DeplacementException("Déplacement Impossible !");
         }
     }

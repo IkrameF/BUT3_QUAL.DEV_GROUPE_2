@@ -13,11 +13,11 @@ import static enumerations.EDirection.WEST;
 public class RobotManager {
 //les deplacements dans robotManager sont a deplacer dans des classes (DeplacementTondeuse, DeplacementAspirateur etc)
     private final IRobot tondeuse;
-    private final IDeplacements strategy;
 
-    public RobotManager(IRobot tondeuse, IDeplacements strategy) {
+
+    public RobotManager(IRobot tondeuse) {
         this.tondeuse = tondeuse;
-        this.strategy=strategy;
+
     }
 
     public void deplacement(EDeplacement deplacement) throws DeplacementException {
@@ -101,11 +101,11 @@ public class RobotManager {
     }
 
 
-    public void deplacerAleatoirement(int nbEtape) throws DeplacementException {
-    for (int i = 0; i < nbEtape; i++) {
-        EDeplacement instruction = strategy.choisirPositionSuivante(tondeuse);
-        deplacement(instruction);
-    }
+//    public void deplacerAleatoirement(int nbEtape) throws DeplacementException {
+//    for (int i = 0; i < nbEtape; i++) {
+//        EDeplacement instruction = strategy.choisirPositionSuivante(tondeuse);
+//        deplacement(instruction);
+//    }
 }
 
-}
+

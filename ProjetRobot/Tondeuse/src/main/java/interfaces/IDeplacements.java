@@ -9,6 +9,6 @@ import enumerations.EDeplacement;
 
 public interface IDeplacements {
     void deplacer(IRobot robot);
-    EDeplacement choisirPositionSuivante(IRobot tondeuse);
+    //EDeplacement choisirPositionSuivante(IRobot tondeuse);
 
 }

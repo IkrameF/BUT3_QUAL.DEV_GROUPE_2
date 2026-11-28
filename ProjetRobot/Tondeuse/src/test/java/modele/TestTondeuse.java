@@ -3,7 +3,6 @@ package modele;
 import exceptions.DeplacementException;
 import org.junit.Test;
 import service.RobotManager ;
-import strategy.DeplacementAleatoire;
 
 import static enumerations.EDeplacement.*;
 import static enumerations.EDeplacement.D;
@@ -18,8 +17,8 @@ public class TestTondeuse {
     @Test
     public void testDeplacementTondeuse() throws DeplacementException {
         Tondeuse tondeuse = new Tondeuse(5, 5, 1, 2, NORTH);
-        DeplacementAleatoire deplacementRandom= new DeplacementAleatoire();
-        manager = new RobotManager(tondeuse, deplacementRandom);
+
+        manager = new RobotManager(tondeuse);
         manager.deplacement(G);
         manager.deplacement(A);
         manager.deplacement(G);
@@ -36,9 +35,9 @@ public class TestTondeuse {
 
     @Test
     public void testUnAutreDeplacementTondeuse() throws DeplacementException {
-        DeplacementAleatoire deplacementRandom= new DeplacementAleatoire();
+
         Tondeuse tondeuse = new Tondeuse(5, 5, 3, 3, EAST);
-        manager = new RobotManager(tondeuse, deplacementRandom);
+        manager = new RobotManager(tondeuse);
         manager.deplacement(A);
         manager.deplacement(A);
         manager.deplacement(D);
