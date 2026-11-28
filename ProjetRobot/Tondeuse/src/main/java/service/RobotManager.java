@@ -2,6 +2,7 @@ package service;
 
 import enumerations.EDeplacement;
 import exceptions.DeplacementException;
+import interfaces.IDeplacements;
 import interfaces.IRobot;
 
 import static enumerations.EDirection.EAST;
@@ -11,10 +12,12 @@ import static enumerations.EDirection.WEST;
 
 public class RobotManager {
 
-    private IRobot tondeuse;
+    private final IRobot tondeuse;
+    private final IDeplacements strategy;
 
-    public RobotManager(IRobot tondeuse) {
+    public RobotManager(IRobot tondeuse, IDeplacements strategy) {
         this.tondeuse = tondeuse;
+        this.strategy=strategy;
     }
 
     public void deplacement(EDeplacement deplacement) throws DeplacementException {
@@ -96,5 +99,13 @@ public class RobotManager {
             throw new DeplacementException("Déplacement Impossible !");
         }
     }
+
+
+    public void deplacerAleatoirement(int nbEtape) throws DeplacementException {
+    for (int i = 0; i < nbEtape; i++) {
+        EDeplacement instruction = strategy.choisirPositionSuivante(tondeuse);
+        deplacement(instruction);
+    }
+}
 
 }
