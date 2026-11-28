@@ -11,7 +11,7 @@ import static enumerations.EDirection.SOUTH;
 import static enumerations.EDirection.WEST;
 
 public class RobotManager {
-
+//les deplacements dans robotManager sont a deplacer dans des classes (DeplacementTondeuse, DeplacementAspirateur etc)
     private final IRobot tondeuse;
     private final IDeplacements strategy;
 

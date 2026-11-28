@@ -8,6 +8,7 @@ import enumerations.EDeplacement;
 
 
 public interface IDeplacements {
+    void deplacer(IRobot robot);
     EDeplacement choisirPositionSuivante(IRobot tondeuse);
 
 }
