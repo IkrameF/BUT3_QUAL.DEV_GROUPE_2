@@ -28,10 +28,10 @@ jobs:
         settings-path: ${{ github.workspace }}
 
     - name: Build with Maven
-      run: mvn -B clean package --file pom.xml
+      run: mvn -B clean package --file ProjetRobot/Tondeuse/pom.xml
 
     - name: Publish to GitHub Packages Apache Maven
       if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-      run: mvn deploy -s $GITHUB_WORKSPACE/settings.xml
+      run: mvn deploy -s $GITHUB_WORKSPACE/settings.xml --file ProjetRobot/Tondeuse/pom.xml
       env:
         GITHUB_TOKEN: ${{ github.token }}
