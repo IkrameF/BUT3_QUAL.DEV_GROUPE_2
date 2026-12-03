@@ -29,8 +29,8 @@ public class Grille3D extends Grille {
         return z;
     }
 
-    public boolean estDansGrille(int x, int y, int z) {
-        return x >= 0 && x <= getLigne() && y >= 0 && y <= getColonne() && z >= 0 && z <= getHauteur();
+    public boolean estDansGrille(Case3D case3D) {
+        return case3D.getX() >= 0 && case3D.getX() <= getLigne() && case3D.getY() >= 0 && case3D.getY() <= getColonne() && case3D.getZ() >= 0 && case3D.getZ() <= getHauteur();
     }
 
 }

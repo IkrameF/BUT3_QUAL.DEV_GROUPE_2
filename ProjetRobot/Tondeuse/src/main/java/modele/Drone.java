@@ -16,6 +16,9 @@ public class Drone implements IRobot {
         if(caseInitiale.getZ() > 0){
             throw new IllegalArgumentException("La case initiale ne peut pas être déjà dans les airs (z > 0)");
         }
+        if(!grille.estDansGrille(caseInitiale) || !grille.estDansGrille(caseFinale)){
+            throw new IllegalArgumentException("Les cases (initiale et finale) doivent être dans la grille");
+        }
         this.grille = grille;
         this.caseInitiale = caseInitiale;
         this.caseFinale = caseFinale;

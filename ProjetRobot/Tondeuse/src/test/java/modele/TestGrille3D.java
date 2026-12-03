@@ -43,12 +43,15 @@ public class TestGrille3D {
     @Test
     public void testVerifierEstDansGrille() {
         System.out.println("testVerifierEstDansGrille");
-        Assert.assertTrue(grille.estDansGrille(2, 2, 2));
-        Assert.assertTrue(grille.estDansGrille(0, 0, 0));
-        Assert.assertTrue(grille.estDansGrille(5, 5, 5));
-        Assert.assertFalse(grille.estDansGrille(-1, 2, 2));
-        Assert.assertFalse(grille.estDansGrille(2, -1, 2));
-        Assert.assertFalse(grille.estDansGrille(2, 2, -1));
+        Assert.assertTrue(grille.estDansGrille(new Case3D(2,2,2)));
+        Assert.assertTrue(grille.estDansGrille(new Case3D(0,0,0)));
+        Assert.assertTrue(grille.estDansGrille(new Case3D(5,5,5)));
+        Assert.assertFalse(grille.estDansGrille(new Case3D(6,5,5)));
+        Assert.assertFalse(grille.estDansGrille(new Case3D(5,6,5)));
+        Assert.assertFalse(grille.estDansGrille(new Case3D(5,5,6)));
+        Assert.assertFalse(grille.estDansGrille(new Case3D(-1,2,2)));
+        Assert.assertFalse(grille.estDansGrille(new Case3D(2,-1,2)));
+        Assert.assertFalse(grille.estDansGrille(new Case3D(2,2,-1)));
     }
 
 
