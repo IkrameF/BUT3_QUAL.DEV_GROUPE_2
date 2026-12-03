@@ -17,7 +17,7 @@ public class DeplacementTondeuse implements IDeplacement {
     public DeplacementTondeuse(IRobot tondeuse) {
         this.tondeuse = tondeuse;
     }
-
+    
     @Override
     public void executer(EDeplacement deplacement) throws DeplacementException {
         switch (deplacement) {
