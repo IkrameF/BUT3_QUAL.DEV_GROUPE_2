@@ -21,6 +21,7 @@ jobs:
       - name: Compilation et tests unitaires
         run: mvn -B clean verify
       - name: Analyse SonarQube Cloud
+        working-directory: ./ProjetRobot/Tondeuse
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
