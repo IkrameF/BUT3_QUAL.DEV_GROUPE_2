@@ -6,7 +6,10 @@ import static enumerations.EDeplacement.G;
 import static enumerations.EDirection.EAST;
 import static enumerations.EDirection.NORTH;
 
+import exceptions.DeplacementException;
 import modele.Tondeuse;
+import service.RobotManager;
+import strategy.DeplacementTondeuse;
 
 public class DemarreTondeuse {
 
@@ -15,6 +18,15 @@ public class DemarreTondeuse {
 		// TODO : Faire une classe manager qui encapsule les concepts de SOLID.
 		Tondeuse tondeuse1 = new Tondeuse(5, 5, 1, 2, NORTH);
 		Tondeuse tondeuse2 = new Tondeuse(5, 5, 3, 3, EAST);
+
+		RobotManager manager = new RobotManager(new DeplacementTondeuse(tondeuse1));
+
+		try {
+			manager.deplacement(A);
+			System.out.println(tondeuse1);
+		} catch (DeplacementException e) {
+			System.err.println(e.getMessage());
+		}
 		/*
 		try {
 			// TODO : Lire un fichier qui contient la séquence et qui l'exécute.
@@ -44,5 +56,6 @@ public class DemarreTondeuse {
 		}
 		*/
 	}
-
 }
+
+
