@@ -15,6 +15,7 @@ public class TestDrone {
 
         Drone drone = new Drone(grille, case_initiale, case_finale, EDirection.NORTH);
         Assert.assertNotNull(drone);
+        Assert.assertEquals(drone.getCaseInitiale(), drone.getCaseActuelle());
     }
 
     // Test pour les variables du constructeur null
