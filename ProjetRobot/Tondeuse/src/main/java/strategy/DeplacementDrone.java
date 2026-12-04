@@ -2,13 +2,14 @@ package strategy;
 
 import enumerations.EDeplacement;
 import exceptions.DeplacementException;
-import interfaces.IRobot;
 import interfaces.IDeplacement;
+import modele.Drone;
+import modele.Case3D;
 
 public class DeplacementDrone implements IDeplacement {
-    private final IRobot drone;
+    private final Drone drone;
 
-    public DeplacementDrone(IRobot drone) {
+    public DeplacementDrone(Drone drone) {
         this.drone = drone;
     }
 
@@ -43,7 +44,12 @@ public class DeplacementDrone implements IDeplacement {
     }
 
     public void atterrir(){
+        if(drone.getCaseActuelle().getZ() == 0){
+            throw new IllegalArgumentException("Le drone a déjà atterri");
+        }
 
+        Case3D nvCase = new Case3D(drone.getCaseActuelle().getX(), drone.getCaseActuelle().getY(), 0);
+        drone.setCaseActuelle(nvCase);
     }
 
     public void aller_point_depart(){}
