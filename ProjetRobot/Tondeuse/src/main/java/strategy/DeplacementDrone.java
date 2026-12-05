@@ -5,9 +5,11 @@ import exceptions.DeplacementException;
 import interfaces.IDeplacement;
 import modele.Drone;
 import modele.Case3D;
+import java.util.logging.Logger;
 
 public class DeplacementDrone implements IDeplacement {
     private final Drone drone;
+    private static final Logger LOGGER = Logger.getLogger(DeplacementDrone.class.getName());
 
     public DeplacementDrone(Drone drone) {
         this.drone = drone;
@@ -19,11 +21,11 @@ public class DeplacementDrone implements IDeplacement {
 
     }
 
-    public void deplacer_diagonalement() {
+    public void deplacerDiagonalement() {
 
     }
 
-    public void deplacer_coordonnees() {
+    public void deplacerCoordonnees() {
 
     }
 
@@ -52,14 +54,14 @@ public class DeplacementDrone implements IDeplacement {
         drone.setCaseActuelle(nvCase);
     }
 
-    public void aller_point_depart(){}
+    public void allerPointDepart(){}
 
     public void tourner(){
 
     }
 
-    public void vol_stationnaire(){
-
+    public void volStationnaire(){
+        LOGGER.info("Vol stationnaire");
     }
 
 

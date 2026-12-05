@@ -9,6 +9,7 @@ public class TestDeplacementDrone {
 
     @Test (expected = IllegalArgumentException.class)
     public void testAtterrirAvecZEgaleAZero() {
+        System.out.println("testAtterrirAvecZEgaleAZero");
         Grille3D grille = new Grille3D(5,5,5);
         Case3D case_initiale = new Case3D(0,0,0);
         Case3D case_finale = new Case3D(3,3,3);
@@ -22,6 +23,7 @@ public class TestDeplacementDrone {
 
     @Test
     public void testAtterrirAvecZSuperieurAZero() {
+        System.out.println("testatterrirAvecZSuperieurAZero");
         Grille3D grille = new Grille3D(5,5,5);
         Case3D case_initiale = new Case3D(0,0,0);
         Case3D case_finale = new Case3D(3,3,3);
