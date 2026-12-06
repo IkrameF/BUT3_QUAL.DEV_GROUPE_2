@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+=======
 C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\src\main\java\modele\Case.java
 C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\src\main\java\interfaces\IRobot.java
 C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\src\main\java\service\RobotManager.java
@@ -15,3 +17,4 @@ C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse
 C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\src\main\java\modele\Case3D.java
 C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\src\main\java\modele\Drone.java
 C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\src\main\java\interfaces\IDeplacement.java
+>>>>>>> develop

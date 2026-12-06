@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="modele.TestDeplacementDrone" time="0.091" tests="25" errors="1" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\target\test-classes;C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\target\classes;C:\Users\User\.m2\repository\junit\junit\4.4\junit-4.4.jar;C:\Users\User\.m2\repository\org\mockito\mockito-all\1.10.19\mockito-all-1.10.19.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Europe/Paris"/>
+    <property name="os.name" value="Windows 10"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="FR"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin"/>
+    <property name="sun.java.command" value="C:\Users\User\AppData\Local\Temp\surefire5757902219023092826\surefirebooter-20261206213649098_3.jar C:\Users\User\AppData\Local\Temp\surefire5757902219023092826 2026-12-06T21-36-48_883-jvmRun1 surefire-20261206213649098_1tmp surefire_0-20261206213649098_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\target\test-classes;C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse\target\classes;C:\Users\User\.m2\repository\junit\junit\4.4\junit-4.4.jar;C:\Users\User\.m2\repository\org\mockito\mockito-all\1.10.19\mockito-all-1.10.19.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\User"/>
+    <property name="user.language" value="fr"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-08-18"/>
+    <property name="java.home" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\User\AppData\Local\Temp\surefire5757902219023092826\surefirebooter-20261206213649098_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.4.1+1-LTS"/>
+    <property name="user.name" value="User"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-25.0.4.1+1"/>
+    <property name="localRepository" value="C:\Users\User\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\User\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.4.1"/>
+    <property name="user.dir" value="C:\Users\User\Documents\BUT3\QualDev\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\Tondeuse"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\apache-maven-3.9.16\bin;C:\Program Files\apache-maven-3.9.16\bin;;C:\Program Files\Git LFS;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\WSL\;C:\Users\User\.config\herd-lite\bin;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\User\AppData\Local\Programs\Python\Launcher\;C:\Users\User\AppData\Local\Microsoft\WindowsApps;C:\Users\User\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\php;C:\Users\User\AppData\Local\Programs\Python\Python314\Scripts;C:\Users\User\AppData\Local\Programs\Python\Python314\Scripts;C:\Program Files\apache-maven-3.9.6\bin;C:\Users\User\AppData\Local\Android\Sdk\platform-tools;;C:\Users\User\.cache\pkg\copilot-sdk-win32-x64\3744734192bc63c5\runtime-SE6BE9\ripgrep\bin\win32-x64;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.4.1+1-LTS"/>
+    <property name="stdin.encoding" value="Cp1252"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="testDescendreAvecZEgaleAUn" classname="modele.TestDeplacementDrone" time="0.025">
+    <system-out><![CDATA[testDescendreAvecZEgaleAUn
+]]></system-out>
+  </testcase>
+  <testcase name="testDecollerDepuisLeSol" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testTournerAvecSensNull" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testDecollerDejaEnLair" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testMonterBonCas" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testDeplacerCoordonnees" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testMonterAvecZEgaleAZero" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testTournerAGaucheToutesDirections" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testAtterrirAvecZSuperieurAZero" classname="modele.TestDeplacementDrone" time="0.002">
+    <system-out><![CDATA[testatterrirAvecZSuperieurAZero
+]]></system-out>
+  </testcase>
+  <testcase name="testDeplacerCoordonneesDecollePuisMonte" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testDeplacerCoordonneesDescendPuisAtterrit" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testDeplacerCoordonneesTourneVersSud" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testDeplacerCoordonneesTourneVersEst" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testDeplacerCoordonneesDescend" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testDescendreAvecZEgaleAZero" classname="modele.TestDeplacementDrone" time="0.003">
+    <system-out><![CDATA[testDescendreAvecZEgaleAZero
+]]></system-out>
+  </testcase>
+  <testcase name="testDescendreAvecZSuperieurAUn" classname="modele.TestDeplacementDrone" time="0.002">
+    <system-out><![CDATA[testDescendreAvecZSuperieurAUn
+]]></system-out>
+  </testcase>
+  <testcase name="testAtterrirAvecZEgaleAZero" classname="modele.TestDeplacementDrone" time="0.002">
+    <system-out><![CDATA[testAtterrirAvecZEgaleAZero
+]]></system-out>
+  </testcase>
+  <testcase name="testDecollerQuandLaGrilleNAtteintPasZUn" classname="modele.TestDeplacementDrone" time="0.005">
+    <error message="Unexpected exception, expected&lt;exceptions.DeplacementException&gt; but was&lt;java.lang.IllegalArgumentException&gt;" type="java.lang.Exception"><![CDATA[java.lang.Exception: Unexpected exception, expected<exceptions.DeplacementException> but was<java.lang.IllegalArgumentException>
+	at org.junit.internal.runners.MethodRoadie.runTestMethod(MethodRoadie.java:110)
+	at org.junit.internal.runners.MethodRoadie$2.run(MethodRoadie.java:79)
+	at org.junit.internal.runners.MethodRoadie.runBeforesThenTestThenAfters(MethodRoadie.java:87)
+	at org.junit.internal.runners.MethodRoadie.runTest(MethodRoadie.java:77)
+	at org.junit.internal.runners.MethodRoadie.run(MethodRoadie.java:42)
+	at org.junit.internal.runners.JUnit4ClassRunner.invokeTestMethod(JUnit4ClassRunner.java:88)
+	at org.junit.internal.runners.JUnit4ClassRunner.runMethods(JUnit4ClassRunner.java:51)
+	at org.junit.internal.runners.JUnit4ClassRunner$1.run(JUnit4ClassRunner.java:44)
+	at org.junit.internal.runners.ClassRoadie.runUnprotected(ClassRoadie.java:27)
+	at org.junit.internal.runners.ClassRoadie.runProtected(ClassRoadie.java:37)
+	at org.junit.internal.runners.JUnit4ClassRunner.run(JUnit4ClassRunner.java:42)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.lang.IllegalArgumentException: La case actuelle doit être dans la grille
+	at modele.Drone.setCaseActuelle(Drone.java:67)
+	at strategy.DeplacementDrone.decoller(DeplacementDrone.java:202)
+	at modele.TestDeplacementDrone.testDecollerQuandLaGrilleNAtteintPasZUn(TestDeplacementDrone.java:77)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.internal.runners.TestMethod.invoke(TestMethod.java:59)
+	at org.junit.internal.runners.MethodRoadie.runTestMethod(MethodRoadie.java:98)
+	... 18 more
+]]></error>
+  </testcase>
+  <testcase name="testTournerADroiteToutesDirections" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testMonterHorsDesLimitesDeLaGrille" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testDeplacerCoordonneesRefuseLesCoordonneesHorsGrille" classname="modele.TestDeplacementDrone" time="0.001"/>
+  <testcase name="testDeplacerDiagonalementRefuseLesCoordonneesHorsGrille" classname="modele.TestDeplacementDrone" time="0.001"/>
+  <testcase name="testDeplacerDiagonalementRefuseUneValeurNulle" classname="modele.TestDeplacementDrone" time="0.0"/>
+  <testcase name="testDeplacerDiagonalementAvantDroiteVersLeNord" classname="modele.TestDeplacementDrone" time="0.001"/>
+  <testcase name="testDeplacerDiagonalementAvantGaucheVersLeNord" classname="modele.TestDeplacementDrone" time="0.0"/>
+</testsuite>
