@@ -39,11 +39,54 @@ public class DeplacementDrone implements IDeplacement {
     }
 
     public void deplacerDiagonalement(EDiagonale diagonale)throws DeplacementException {
+        if (diagonale == null) {
+            throw new DeplacementException("Le déplacement diagonal ne peut pas être nul");
+        }
 
+        for (int i = 0; i < diagonale.getNombreCases(); i++) {
+            int x = 0;
+            int y = 0;
+
+            switch (drone.getSens()) {
+                case NORTH:
+                    y = -1;
+                    x = (diagonale == EDiagonale.AVANT_GAUCHE) ? -1 : 1;
+                    break;
+                case EAST:
+                    x = 1;
+                    y = (diagonale == EDiagonale.AVANT_GAUCHE) ? -1 : 1;
+                    break;
+                case SOUTH:
+                    y = 1;
+                    x = (diagonale == EDiagonale.AVANT_GAUCHE) ? 1 : -1;
+                    break;
+                case WEST:
+                    x = -1;
+                    y = (diagonale == EDiagonale.AVANT_GAUCHE) ? 1 : -1;
+                    break;
+                default:
+                    throw new DeplacementException("Direction invalide: " + drone.getSens());
+            }
+
+            Case3D actuelle = drone.getCaseActuelle();
+            Case3D suivante = new Case3D(
+                    actuelle.getX() + x,
+                    actuelle.getY() + y,
+                    actuelle.getZ());
+
+            if (!drone.getGrille().estDansGrille(suivante)) {
+                throw new DeplacementException(
+                        "Déplacement diagonal impossible vers (" + suivante.getX() + ", " + suivante.getY() + ", " + suivante.getZ() + ")");
+            }
+
+            drone.setCaseActuelle(suivante);
+        }
     }
 
 
     public void deplacerCoordonnees(int x, int y, int z) throws DeplacementException {
+        //gerer les deplacements Z en appelant monter descendre, decoller atterir
+
         //verifier si le robot est dans la grille et si il est possible d'aller a la position voulue
         Case3D cible=new Case3D(x, y, z);
 
@@ -53,6 +96,7 @@ public class DeplacementDrone implements IDeplacement {
         }
 
         while(drone.getCaseActuelle().getZ()<z){
+            //appeler la methode monter()
             Case3D actuelle=drone.getCaseActuelle();
             Case3D suivante=new Case3D(actuelle.getX(), actuelle.getY(), actuelle.getZ()+1);
 
@@ -62,11 +106,26 @@ public class DeplacementDrone implements IDeplacement {
             drone.setCaseActuelle(suivante);
         }
 
+        while(drone.getCaseActuelle().getZ()>z){
+            //appeler la methode descendre()
+            Case3D actuelle=drone.getCaseActuelle();
+            Case3D suivante=new Case3D(actuelle.getX(), actuelle.getY(), actuelle.getZ()-1);
+
+            if (!drone.getGrille().estDansGrille(suivante)){
+                throw new DeplacementException("Descente impossible hors de la grille");
+            }
+            drone.setCaseActuelle(suivante);
+        }
+
+
+
         while(drone.getCaseActuelle().getX()!=x){
             EDirection direction=(x>drone.getCaseActuelle().getX()) ? EAST : WEST;
             //deplacer dans la direction voulue
-
-            //tourner(direction);
+            EDeplacement deplacement = obtenirRotationVers(direction);
+            if (deplacement != null) {
+                tourner(deplacement);
+            }
 
             Case3D actuelle=drone.getCaseActuelle();
             int Xvoulu=(x>actuelle.getX()) ? 1: -1;
@@ -80,16 +139,19 @@ public class DeplacementDrone implements IDeplacement {
         }
 
         while(drone.getCaseActuelle().getY()!=y){
-            EDirection direction=(y>drone.getCaseActuelle().getY()) ? NORTH : SOUTH;
+            EDirection direction=(y>drone.getCaseActuelle().getY()) ? SOUTH : NORTH;
             //deplacer dans la direction voulue
-            //tourner(direction);
+            EDeplacement deplacement = obtenirRotationVers(direction);
+            if (deplacement != null) {
+                tourner(deplacement);
+            }
 
             Case3D actuelle=drone.getCaseActuelle();
             int Yvoulu=(y>actuelle.getY()) ? 1: -1;
             Case3D suivante= new Case3D(actuelle.getX(), actuelle.getY()+Yvoulu, actuelle.getZ());
 
             if(!drone.getGrille().estDansGrille(suivante)){
-                throw new DeplacementException("Deplacement impossible sur X vers "+ x);
+                throw new DeplacementException("Deplacement impossible sur Y vers "+ y);
             }
 
             drone.setCaseActuelle(suivante);
@@ -123,9 +185,27 @@ public class DeplacementDrone implements IDeplacement {
 
     public void allerPointDepart(){}
 
-    public void tourner(){
 
-    }
+
+     public void tourner(EDeplacement sens)throws DeplacementException {
+       if (sens == null) {
+           throw new DeplacementException("La rotation ne peut pas être nulle");
+       }
+
+
+       switch (sens) {
+           case D:
+               deplacerADroite();
+               break;
+           case G:
+               deplacerAGauche();
+               break;
+           default:
+               throw new DeplacementException("Rotation invalide: "+ sens);
+       }
+
+
+}
 
     public void volStationnaire(){
 
@@ -196,6 +276,28 @@ public class DeplacementDrone implements IDeplacement {
             throw new DeplacementException("Déplacement Impossible !");
         }
     }
+
+
+    //methode pour obtenir la rotation (droite ou gauche) selon la direction
+    private EDeplacement obtenirRotationVers(EDirection direction) throws DeplacementException {
+         if (direction == null) {
+             throw new DeplacementException("La direction ne peut pas être nulle");
+         }
+
+         EDirection sensActuel = drone.getSens();
+         if (sensActuel == direction) {
+             return null;
+         }
+
+         if ((sensActuel == NORTH && direction == EAST)
+                 || (sensActuel == EAST && direction == SOUTH)
+                 || (sensActuel == SOUTH && direction == WEST)
+                 || (sensActuel == WEST && direction == NORTH)) {
+             return EDeplacement.D;
+         }
+
+         return EDeplacement.G;
+     }
 
 
 
