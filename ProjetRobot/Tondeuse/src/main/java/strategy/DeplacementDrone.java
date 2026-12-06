@@ -6,6 +6,10 @@ import interfaces.IDeplacement;
 import modele.Drone;
 import modele.Case3D;
 import java.util.logging.Logger;
+import static enumerations.EDirection.EAST;
+import static enumerations.EDirection.NORTH;
+import static enumerations.EDirection.SOUTH;
+import static enumerations.EDirection.WEST;
 
 public class DeplacementDrone implements IDeplacement {
     private final Drone drone;
@@ -72,15 +76,69 @@ public class DeplacementDrone implements IDeplacement {
 
     public void allerPointDepart(){}
 
-    public void tourner(){
+    public void tourner(EDeplacement sens)throws DeplacementException {
+       if (sens == null) {
+           throw new DeplacementException("La rotation ne peut pas être nulle");
+       }
 
-    }
+
+       switch (sens) {
+           case D:
+               deplacerADroite();
+               break;
+           case G:
+               deplacerAGauche();
+               break;
+           default:
+               throw new DeplacementException("Rotation invalide: "+ sens);
+       }
+
+
+}
+
+
 
     public void volStationnaire(){
         LOGGER.info("Vol stationnaire");
     }
 
 
+    private void deplacerADroite() {
+        switch (drone.getSens()) {
+            case NORTH:
+                drone.setSens(EAST);
+                break;
+            case EAST:
+                drone.setSens(SOUTH);
+                break;
+            case WEST:
+                drone.setSens(NORTH);
+                break;
+            case SOUTH:
+                drone.setSens(WEST);
+                break;
+            default:
+                break;
+        }
+    }
 
+    private void deplacerAGauche() {
+        switch (drone.getSens()) {
+            case NORTH:
+                drone.setSens(WEST);
+                break;
+            case EAST:
+                drone.setSens(NORTH);
+                break;
+            case WEST:
+                drone.setSens(SOUTH);
+                break;
+            case SOUTH:
+                drone.setSens(EAST);
+                break;
+            default:
+                break;
+        }
+    }
 
 }

@@ -1,6 +1,7 @@
 package modele;
 
 import enumerations.EDirection;
+import enumerations.EDeplacement;
 import exceptions.DeplacementException;
 import org.junit.Assert;
 import org.junit.Test;
@@ -57,6 +58,72 @@ public class TestDeplacementDrone {
         drone.setCaseActuelle(new Case3D(2, 3, 5));
 
         new DeplacementDrone(drone).monter();
+    }
+
+    @Test
+    public void testTournerADroiteDepuisToutesLesDirections() throws DeplacementException {
+        Grille3D grille = new Grille3D(5, 5, 5);
+        Case3D caseInitiale = new Case3D(2, 3, 0);
+        Case3D caseFinale = new Case3D(3, 3, 3);
+        DeplacementDrone deplacementDrone;
+
+        Drone droneNorth = new Drone(grille, caseInitiale, caseFinale, EDirection.NORTH);
+        deplacementDrone = new DeplacementDrone(droneNorth);
+        deplacementDrone.tourner(EDeplacement.D);
+        Assert.assertEquals(EDirection.EAST, droneNorth.getSens());
+
+        Drone droneEast = new Drone(grille, caseInitiale, caseFinale, EDirection.EAST);
+        deplacementDrone = new DeplacementDrone(droneEast);
+        deplacementDrone.tourner(EDeplacement.D);
+        Assert.assertEquals(EDirection.SOUTH, droneEast.getSens());
+
+        Drone droneSouth = new Drone(grille, caseInitiale, caseFinale, EDirection.SOUTH);
+        deplacementDrone = new DeplacementDrone(droneSouth);
+        deplacementDrone.tourner(EDeplacement.D);
+        Assert.assertEquals(EDirection.WEST, droneSouth.getSens());
+
+        Drone droneWest = new Drone(grille, caseInitiale, caseFinale, EDirection.WEST);
+        deplacementDrone = new DeplacementDrone(droneWest);
+        deplacementDrone.tourner(EDeplacement.D);
+        Assert.assertEquals(EDirection.NORTH, droneWest.getSens());
+    }
+
+    @Test
+    public void testTournerAGaucheDepuisToutesLesDirections() throws DeplacementException {
+        Grille3D grille = new Grille3D(5, 5, 5);
+        Case3D caseInitiale = new Case3D(2, 3, 0);
+        Case3D caseFinale = new Case3D(3, 3, 3);
+        DeplacementDrone deplacementDrone;
+
+        Drone droneNorth = new Drone(grille, caseInitiale, caseFinale, EDirection.NORTH);
+        deplacementDrone = new DeplacementDrone(droneNorth);
+        deplacementDrone.tourner(EDeplacement.G);
+        Assert.assertEquals(EDirection.WEST, droneNorth.getSens());
+
+        Drone droneWest = new Drone(grille, caseInitiale, caseFinale, EDirection.WEST);
+        deplacementDrone = new DeplacementDrone(droneWest);
+        deplacementDrone.tourner(EDeplacement.G);
+        Assert.assertEquals(EDirection.SOUTH, droneWest.getSens());
+
+        Drone droneSouth = new Drone(grille, caseInitiale, caseFinale, EDirection.SOUTH);
+        deplacementDrone = new DeplacementDrone(droneSouth);
+        deplacementDrone.tourner(EDeplacement.G);
+        Assert.assertEquals(EDirection.EAST, droneSouth.getSens());
+
+        Drone droneEast = new Drone(grille, caseInitiale, caseFinale, EDirection.EAST);
+        deplacementDrone = new DeplacementDrone(droneEast);
+        deplacementDrone.tourner(EDeplacement.G);
+        Assert.assertEquals(EDirection.NORTH, droneEast.getSens());
+    }
+
+    @Test(expected = DeplacementException.class)
+    public void testTournerAvecSensNull() throws DeplacementException {
+        Grille3D grille = new Grille3D(5, 5, 5);
+        Case3D caseInitiale = new Case3D(2, 3, 0);
+        Case3D caseFinale = new Case3D(3, 3, 3);
+        Drone drone = new Drone(grille, caseInitiale, caseFinale, EDirection.NORTH);
+
+        new DeplacementDrone(drone).tourner(null);
     }
 
 
