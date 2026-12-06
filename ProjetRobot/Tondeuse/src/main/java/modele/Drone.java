@@ -29,6 +29,9 @@ public class Drone implements IRobot {
 
     @Override
     public void setSens(EDirection sens){
+        if(sens==null){
+            throw new IllegalArgumentException("Le drone doit avoir un sens definis");
+        }
         this.sens = sens;
     }
 
