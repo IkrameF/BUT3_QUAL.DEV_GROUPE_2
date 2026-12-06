@@ -43,6 +43,10 @@ public class DeplacementDrone implements IDeplacement {
             throw new DeplacementException("La position actuelle du drone est indéfinie");
         }
 
+        if(actuelle.getZ() == 0){
+            throw new DeplacementException("Si vous souhaitez decoller, utilisez la méthode decoller() s'il vous plaît");
+        }
+
         Case3D suivante=new Case3D(actuelle.getX(), actuelle.getY(), actuelle.getZ()+1);
 
         if(!drone.getGrille().estDansGrille(suivante)){
@@ -52,8 +56,23 @@ public class DeplacementDrone implements IDeplacement {
         drone.setCaseActuelle(suivante);
     }
 
-    public void descendre() {
+    public void descendre() throws DeplacementException {
+        Case3D actuelle = drone.getCaseActuelle();
+        if(actuelle==null){
+            throw new DeplacementException("La position actuelle du drone est indéfinie");
+        }
 
+        if(actuelle.getZ() == 0){
+            throw new DeplacementException("Vous ne pouvez pas descendre plus (z=0)");
+        }
+
+        if(actuelle.getZ() == 1){
+            throw new DeplacementException("Si vous souhaitez atterir, utilisez la méthode atterrir() s'il vous plaît");
+        }
+
+        Case3D suivante = new Case3D(actuelle.getX(), actuelle.getY(), actuelle.getZ()-1);
+
+        drone.setCaseActuelle(suivante);
     }
 
     public void decoler(){

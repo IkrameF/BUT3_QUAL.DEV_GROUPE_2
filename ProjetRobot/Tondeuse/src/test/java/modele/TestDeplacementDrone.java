@@ -60,6 +60,18 @@ public class TestDeplacementDrone {
         new DeplacementDrone(drone).monter();
     }
 
+    @Test(expected = DeplacementException.class)
+    public void testMonterAvecZEgaleAZero() throws DeplacementException {
+        Grille3D grille = new Grille3D(5, 5, 5);
+        Case3D caseInitiale = new Case3D(2, 3, 0);
+        Case3D caseFinale = new Case3D(3, 3, 3);
+        Drone drone = new Drone(grille, caseInitiale, caseFinale, EDirection.NORTH);
+        drone.setCaseActuelle(new Case3D(2, 3, 0));
+
+        DeplacementDrone deplacementDrone = new DeplacementDrone(drone);
+        deplacementDrone.monter();
+    }
+
     @Test
     public void testTournerADroiteDepuisToutesLesDirections() throws DeplacementException {
         Grille3D grille = new Grille3D(5, 5, 5);
@@ -160,5 +172,53 @@ public class TestDeplacementDrone {
         Assert.assertEquals(case_initiale.getX(), drone.getCaseActuelle().getX());
         Assert.assertEquals(case_initiale.getY(), drone.getCaseActuelle().getY());
         Assert.assertEquals(0, drone.getCaseActuelle().getZ());
+    }
+
+    @Test (expected = DeplacementException.class)
+    public void testDescendreAvecZEgaleAZero() throws DeplacementException {
+        System.out.println("testDescendreAvecZEgaleAZero");
+        Grille3D grille = new Grille3D(5,5,5);
+        Case3D case_initiale = new Case3D(0,0,0);
+        Case3D case_finale = new Case3D(3,3,3);
+
+        Drone drone = new Drone(grille, case_initiale, case_finale, EDirection.NORTH);
+
+        DeplacementDrone deplacementDrone = new DeplacementDrone(drone);
+
+        deplacementDrone.descendre();
+    }
+
+    @Test (expected = DeplacementException.class)
+    public void testDescendreAvecZEgaleAUn() throws DeplacementException {
+        System.out.println("testDescendreAvecZEgaleAUn");
+        Grille3D grille = new Grille3D(5,5,5);
+        Case3D case_initiale = new Case3D(0,0,0);
+        Case3D case_finale = new Case3D(3,3,3);
+
+        Drone drone = new Drone(grille, case_initiale, case_finale, EDirection.NORTH);
+
+        drone.setCaseActuelle(new Case3D(0, 0, 1));
+        DeplacementDrone deplacementDrone = new DeplacementDrone(drone);
+
+        deplacementDrone.descendre();
+    }
+
+    @Test
+    public void testDescendreAvecZSuperieurAUn() throws DeplacementException {
+        System.out.println("testDescendreAvecZSuperieurAUn");
+        Grille3D grille = new Grille3D(5,5,5);
+        Case3D case_initiale = new Case3D(0,0,0);
+        Case3D case_finale = new Case3D(3,3,3);
+
+        Drone drone = new Drone(grille, case_initiale, case_finale, EDirection.NORTH);
+
+        drone.setCaseActuelle(new Case3D(0, 0, 2));
+        DeplacementDrone deplacementDrone = new DeplacementDrone(drone);
+
+        deplacementDrone.descendre();
+
+        Assert.assertEquals(0, drone.getCaseActuelle().getX());
+        Assert.assertEquals(0, drone.getCaseActuelle().getY());
+        Assert.assertEquals(1, drone.getCaseActuelle().getZ());
     }
 }
