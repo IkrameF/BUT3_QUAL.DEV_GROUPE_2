@@ -272,11 +272,11 @@ public class DeplacementDrone implements IDeplacement {
                 break;
         }
 
-        try {
-            drone.setCaseFinale(drone.getGrille().getCase(x, y));
-        } catch (IndexOutOfBoundsException e) {
+        Case3D suivante = new Case3D(x, y, drone.getCaseFinale().getZ());
+        if (!drone.getGrille().estDansGrille(suivante)) {
             throw new DeplacementException("Déplacement Impossible !");
         }
+        drone.setCaseFinale(suivante);
     }
 
 

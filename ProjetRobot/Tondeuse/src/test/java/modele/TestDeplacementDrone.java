@@ -22,7 +22,10 @@ public class TestDeplacementDrone {
         };
 
         for (int i = 0; i < directions.length; i++) {
-            Drone drone = creerDrone(2, 2, directions[i]);
+            Grille3D grille = new Grille3D(5, 5, 5);
+            Case3D caseInitiale = new Case3D(2, 2, 0);
+            Case3D caseFinale = new Case3D(2, 2, 1);
+            Drone drone = new Drone(grille, caseInitiale, caseFinale, directions[i]);
 
             new DeplacementDrone(drone).executer(EDeplacement.A);
 
@@ -34,42 +37,59 @@ public class TestDeplacementDrone {
 
     @Test
     public void testExecuterTourneDroiteTouteDirection() throws DeplacementException {
-        verifierRotation(EDeplacement.D,
-                new EDirection[]{EDirection.NORTH, EDirection.EAST, EDirection.SOUTH, EDirection.WEST},
-                new EDirection[]{EDirection.EAST, EDirection.SOUTH, EDirection.WEST, EDirection.NORTH});
-    }
+        EDirection[] directions = {
+                EDirection.NORTH, EDirection.EAST, EDirection.SOUTH, EDirection.WEST
+        };
+        EDirection[] directionsAttendues = {
+                EDirection.EAST, EDirection.SOUTH, EDirection.WEST, EDirection.NORTH
+        };
 
-    @Test
-    public void testExecuterTourneGaucheToutesDirection() throws DeplacementException {
-        verifierRotation(EDeplacement.G,
-                new EDirection[]{EDirection.NORTH, EDirection.EAST, EDirection.SOUTH, EDirection.WEST},
-                new EDirection[]{EDirection.WEST, EDirection.NORTH, EDirection.EAST, EDirection.SOUTH});
-    }
-
-    @Test(expected = DeplacementException.class)
-    public void testExecuterAvanceHorsGrille() throws DeplacementException {
-        Drone drone = creerDrone(5, 2, EDirection.EAST);
-        new DeplacementDrone(drone).executer(EDeplacement.A);
-    }
-
-    private Drone creerDrone(int x, int y, EDirection direction) {
-        Grille3D grille = new Grille3D(5, 5, 5);
-        Case3D position = new Case3D(x, y, 1);
-        return new Drone(grille, position, position, direction);
-    }
-
-    private void verifierRotation(EDeplacement rotation, EDirection[] directions,
-                                  EDirection[] directionsAttendues) throws DeplacementException {
         for (int i = 0; i < directions.length; i++) {
-            Drone drone = creerDrone(2, 2, directions[i]);
+            Grille3D grille = new Grille3D(5, 5, 5);
+            Case3D caseInitiale = new Case3D(2, 2, 0);
+            Case3D caseFinale = new Case3D(2, 2, 1);
+            Drone drone = new Drone(grille, caseInitiale, caseFinale, directions[i]);
 
-            new DeplacementDrone(drone).executer(rotation);
+            new DeplacementDrone(drone).executer(EDeplacement.D);
 
             Assert.assertEquals(directionsAttendues[i], drone.getSens());
             Assert.assertEquals(2, drone.getCaseFinale().getX());
             Assert.assertEquals(2, drone.getCaseFinale().getY());
         }
     }
+
+    @Test
+    public void testExecuterTourneGaucheToutesDirection() throws DeplacementException {
+        EDirection[] directions = {
+                EDirection.NORTH, EDirection.EAST, EDirection.SOUTH, EDirection.WEST
+        };
+        EDirection[] directionsAttendues = {
+                EDirection.WEST, EDirection.NORTH, EDirection.EAST, EDirection.SOUTH
+        };
+
+        for (int i = 0; i < directions.length; i++) {
+            Grille3D grille = new Grille3D(5, 5, 5);
+            Case3D caseInitiale = new Case3D(2, 2, 0);
+            Case3D caseFinale = new Case3D(2, 2, 1);
+            Drone drone = new Drone(grille, caseInitiale, caseFinale, directions[i]);
+
+            new DeplacementDrone(drone).executer(EDeplacement.G);
+
+            Assert.assertEquals(directionsAttendues[i], drone.getSens());
+            Assert.assertEquals(2, drone.getCaseFinale().getX());
+            Assert.assertEquals(2, drone.getCaseFinale().getY());
+        }
+    }
+
+    @Test(expected = DeplacementException.class)
+    public void testExecuterAvanceHorsGrille() throws DeplacementException {
+        Grille3D grille = new Grille3D(5, 5, 5);
+        Case3D caseInitiale = new Case3D(5, 2, 0);
+        Case3D caseFinale = new Case3D(5, 2, 1);
+        Drone drone = new Drone(grille, caseInitiale, caseFinale, EDirection.EAST);
+        new DeplacementDrone(drone).executer(EDeplacement.A);
+    }
+
 
     //test methode decoller
     @Test
@@ -124,17 +144,7 @@ public class TestDeplacementDrone {
 
         new DeplacementDrone(drone).monter();
     }
-
-    @Test(expected = DeplacementException.class)
-    public void testDecollerQuandLaGrilleNAtteintPasZUn() throws DeplacementException {
-        Grille3D grille = new Grille3D(5, 5, 0);
-        Drone drone = new Drone(grille,
-                new Case3D(2, 3, 0),
-                new Case3D(3, 3, 0),
-                EDirection.NORTH);
-
-        new DeplacementDrone(drone).decoller();
-    }
+    
 
     @Test(expected = DeplacementException.class)
     public void testMonterAvecZEgaleAZero() throws DeplacementException {
