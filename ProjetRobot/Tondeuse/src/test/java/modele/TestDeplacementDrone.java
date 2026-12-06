@@ -4,13 +4,72 @@ import enumerations.EDirection;
 import enumerations.EDiagonale;
 import exceptions.DeplacementException;
 import enumerations.EDeplacement;
-import exceptions.DeplacementException;
 import org.junit.Assert;
 import org.junit.Test;
 import strategy.DeplacementDrone;
 
 public class TestDeplacementDrone {
 
+
+    //test methode executer
+    @Test
+    public void testExecuterAvanceToutesDirection() throws DeplacementException {
+        EDirection[] directions = {
+                EDirection.NORTH, EDirection.EAST, EDirection.SOUTH, EDirection.WEST
+        };
+        int[][] positionsAttendues = {
+                {2, 1}, {3, 2}, {2, 3}, {1, 2}
+        };
+
+        for (int i = 0; i < directions.length; i++) {
+            Drone drone = creerDrone(2, 2, directions[i]);
+
+            new DeplacementDrone(drone).executer(EDeplacement.A);
+
+            Assert.assertEquals(positionsAttendues[i][0], drone.getCaseFinale().getX());
+            Assert.assertEquals(positionsAttendues[i][1], drone.getCaseFinale().getY());
+            Assert.assertEquals(directions[i], drone.getSens());
+        }
+    }
+
+    @Test
+    public void testExecuterTourneDroiteTouteDirection() throws DeplacementException {
+        verifierRotation(EDeplacement.D,
+                new EDirection[]{EDirection.NORTH, EDirection.EAST, EDirection.SOUTH, EDirection.WEST},
+                new EDirection[]{EDirection.EAST, EDirection.SOUTH, EDirection.WEST, EDirection.NORTH});
+    }
+
+    @Test
+    public void testExecuterTourneGaucheToutesDirection() throws DeplacementException {
+        verifierRotation(EDeplacement.G,
+                new EDirection[]{EDirection.NORTH, EDirection.EAST, EDirection.SOUTH, EDirection.WEST},
+                new EDirection[]{EDirection.WEST, EDirection.NORTH, EDirection.EAST, EDirection.SOUTH});
+    }
+
+    @Test(expected = DeplacementException.class)
+    public void testExecuterAvanceHorsGrille() throws DeplacementException {
+        Drone drone = creerDrone(5, 2, EDirection.EAST);
+        new DeplacementDrone(drone).executer(EDeplacement.A);
+    }
+
+    private Drone creerDrone(int x, int y, EDirection direction) {
+        Grille3D grille = new Grille3D(5, 5, 5);
+        Case3D position = new Case3D(x, y, 1);
+        return new Drone(grille, position, position, direction);
+    }
+
+    private void verifierRotation(EDeplacement rotation, EDirection[] directions,
+                                  EDirection[] directionsAttendues) throws DeplacementException {
+        for (int i = 0; i < directions.length; i++) {
+            Drone drone = creerDrone(2, 2, directions[i]);
+
+            new DeplacementDrone(drone).executer(rotation);
+
+            Assert.assertEquals(directionsAttendues[i], drone.getSens());
+            Assert.assertEquals(2, drone.getCaseFinale().getX());
+            Assert.assertEquals(2, drone.getCaseFinale().getY());
+        }
+    }
 
     //test methode decoller
     @Test
@@ -275,7 +334,7 @@ public class TestDeplacementDrone {
     }
 
     @Test
-    public void testDeplacerCoordonneesDescendPuisAtterrit() throws DeplacementException {
+    public void testDeplacerCoordonneesDescendAtterrit() throws DeplacementException {
         Grille3D grille = new Grille3D(5,5,5);
         Drone drone = new Drone(grille,
                 new Case3D(0,0,0),
@@ -290,7 +349,7 @@ public class TestDeplacementDrone {
     }
 
     @Test
-    public void testDeplacerCoordonneesTourneVersEst() throws DeplacementException {
+    public void testDeplacerCoordonneesTourneEst() throws DeplacementException {
         Grille3D grille = new Grille3D(5,5,5);
         Drone drone = new Drone(grille,
                 new Case3D(0,0,0),
@@ -304,7 +363,7 @@ public class TestDeplacementDrone {
     }
 
     @Test
-    public void testDeplacerCoordonneesTourneVersSud() throws DeplacementException {
+    public void testDeplacerCoordonneesTourneSud() throws DeplacementException {
         Grille3D grille = new Grille3D(5,5,5);
         Drone drone = new Drone(grille,
                 new Case3D(0,0,0),
@@ -333,7 +392,7 @@ public class TestDeplacementDrone {
     }
 
     @Test (expected = DeplacementException.class)
-    public void testDeplacerCoordonneesRefuseLesCoordonneesHorsGrille() throws DeplacementException {
+    public void testDeplacerCoordonneesHorsGrille() throws DeplacementException {
         Grille3D grille = new Grille3D(5,5,5);
         Drone drone = new Drone(grille,
                 new Case3D(0,0,0),
@@ -345,7 +404,7 @@ public class TestDeplacementDrone {
     }
 
     @Test
-    public void testDeplacerDiagonalementAvantGaucheVersLeNord() throws DeplacementException {
+    public void testDeplacerDiagonalementAvantGaucheLeNord() throws DeplacementException {
         Grille3D grille = new Grille3D(5,5,5);
         Drone drone = new Drone(grille,
                 new Case3D(2,2,0),
@@ -361,7 +420,7 @@ public class TestDeplacementDrone {
     }
 
     @Test
-    public void testDeplacerDiagonalementAvantDroiteVersLeNord() throws DeplacementException {
+    public void testDeplacerDiagonalementAvantDroiteLeNord() throws DeplacementException {
         Grille3D grille = new Grille3D(5,5,5);
         Drone drone = new Drone(grille,
                 new Case3D(2,2,0),
@@ -376,7 +435,7 @@ public class TestDeplacementDrone {
     }
 
     @Test (expected = DeplacementException.class)
-    public void testDeplacerDiagonalementRefuseLesCoordonneesHorsGrille() throws DeplacementException {
+    public void testDeplacerDiagonalementHorsGrille() throws DeplacementException {
         Grille3D grille = new Grille3D(5,5,5);
         Drone drone = new Drone(grille,
                 new Case3D(0,0,0),
@@ -388,7 +447,7 @@ public class TestDeplacementDrone {
     }
 
     @Test (expected = DeplacementException.class)
-    public void testDeplacerDiagonalementRefuseUneValeurNulle() throws DeplacementException {
+    public void testDeplacerDiagonalementRefuseNulle() throws DeplacementException {
         Grille3D grille = new Grille3D(5,5,5);
         Drone drone = new Drone(grille,
                 new Case3D(2,2,0),
