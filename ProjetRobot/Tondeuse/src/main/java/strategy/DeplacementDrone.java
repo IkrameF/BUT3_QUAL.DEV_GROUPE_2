@@ -39,9 +39,7 @@ public class DeplacementDrone implements IDeplacement {
 
     public void monter() throws DeplacementException {
         Case3D actuelle=drone.getCaseActuelle();
-        if(actuelle==null){
-            throw new DeplacementException("La position actuelle du drone est indéfinie");
-        }
+
 
         if(actuelle.getZ() == 0){
             throw new DeplacementException("Si vous souhaitez decoller, utilisez la méthode decoller() s'il vous plaît");
@@ -58,9 +56,7 @@ public class DeplacementDrone implements IDeplacement {
 
     public void descendre() throws DeplacementException {
         Case3D actuelle = drone.getCaseActuelle();
-        if(actuelle==null){
-            throw new DeplacementException("La position actuelle du drone est indéfinie");
-        }
+
 
         if(actuelle.getZ() == 0){
             throw new DeplacementException("Vous ne pouvez pas descendre plus (z=0)");
@@ -75,18 +71,18 @@ public class DeplacementDrone implements IDeplacement {
         drone.setCaseActuelle(suivante);
     }
 
-    public void decoler(){
+    public void decoller() throws DeplacementException {
         if(drone.getCaseActuelle().getZ()!=0){
-            throw new IllegalArgumentException("Le drone est deja dans les airs");
+            throw new DeplacementException("Le drone est deja dans les airs");
         }
 
         Case3D nvCase=new Case3D(drone.getCaseActuelle().getX(), drone.getCaseActuelle().getY(),1);
         drone.setCaseActuelle(nvCase);
     }
 
-    public void atterrir(){
+    public void atterrir() throws DeplacementException{
         if(drone.getCaseActuelle().getZ() == 0){
-            throw new IllegalArgumentException("Le drone a déjà atterri");
+            throw new DeplacementException("Le drone a déjà atterri");
         }
 
         Case3D nvCase = new Case3D(drone.getCaseActuelle().getX(), drone.getCaseActuelle().getY(), 0);
@@ -95,11 +91,9 @@ public class DeplacementDrone implements IDeplacement {
 
     public void allerPointDepart(){}
 
-    public void tourner(EDeplacement sens)throws DeplacementException {
-       if (sens == null) {
-           throw new DeplacementException("La rotation ne peut pas être nulle");
-       }
 
+
+    public void tourner(EDeplacement sens)throws DeplacementException {
 
        switch (sens) {
            case D:
@@ -109,11 +103,11 @@ public class DeplacementDrone implements IDeplacement {
                deplacerAGauche();
                break;
            default:
-               throw new DeplacementException("Rotation invalide: "+ sens);
+               throw new DeplacementException("Rotation invalide: "+ sens +" (mettre D pour la droite et G pour la gauche)");
        }
 
 
-}
+    }
 
 
 

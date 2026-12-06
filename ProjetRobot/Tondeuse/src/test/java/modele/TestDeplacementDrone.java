@@ -9,33 +9,37 @@ import strategy.DeplacementDrone;
 
 public class TestDeplacementDrone {
 
+
+    //test methode decoller
     @Test
-    public void testDecolerDepuisLeSol() {
+    public void testDecollerDepuisLeSol() throws DeplacementException {
         Grille3D grille = new Grille3D(5, 5, 5);
         Case3D caseInitiale = new Case3D(2, 3, 0);
         Case3D caseFinale = new Case3D(3, 3, 3);
         Drone drone = new Drone(grille, caseInitiale, caseFinale, EDirection.NORTH);
 
-        new DeplacementDrone(drone).decoler();
+        new DeplacementDrone(drone).decoller();
 
         Assert.assertEquals(2, drone.getCaseActuelle().getX());
         Assert.assertEquals(3, drone.getCaseActuelle().getY());
         Assert.assertEquals(1, drone.getCaseActuelle().getZ());
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void testDecolerAlorsQueLeDroneEstDejaEnLAir() {
+    @Test(expected = DeplacementException.class)
+    public void testDecollerDejaEnLair() throws DeplacementException {
         Grille3D grille = new Grille3D(5, 5, 5);
         Case3D caseInitiale = new Case3D(2, 3, 0);
         Case3D caseFinale = new Case3D(3, 3, 3);
         Drone drone = new Drone(grille, caseInitiale, caseFinale, EDirection.NORTH);
         drone.setCaseActuelle(new Case3D(2, 3, 1));
 
-        new DeplacementDrone(drone).decoler();
+        new DeplacementDrone(drone).decoller();
     }
 
+
+    //test methode monter
     @Test
-    public void testMonter() throws DeplacementException {
+    public void testMonterBonCas() throws DeplacementException {
         Grille3D grille = new Grille3D(5, 5, 5);
         Case3D caseInitiale = new Case3D(2, 3, 0);
         Case3D caseFinale = new Case3D(3, 3, 3);
@@ -72,8 +76,10 @@ public class TestDeplacementDrone {
         deplacementDrone.monter();
     }
 
+
+    //test methode tourner
     @Test
-    public void testTournerADroiteDepuisToutesLesDirections() throws DeplacementException {
+    public void testTournerADroiteToutesDirections() throws DeplacementException {
         Grille3D grille = new Grille3D(5, 5, 5);
         Case3D caseInitiale = new Case3D(2, 3, 0);
         Case3D caseFinale = new Case3D(3, 3, 3);
@@ -101,7 +107,7 @@ public class TestDeplacementDrone {
     }
 
     @Test
-    public void testTournerAGaucheDepuisToutesLesDirections() throws DeplacementException {
+    public void testTournerAGaucheToutesDirections() throws DeplacementException {
         Grille3D grille = new Grille3D(5, 5, 5);
         Case3D caseInitiale = new Case3D(2, 3, 0);
         Case3D caseFinale = new Case3D(3, 3, 3);
@@ -135,12 +141,14 @@ public class TestDeplacementDrone {
         Case3D caseFinale = new Case3D(3, 3, 3);
         Drone drone = new Drone(grille, caseInitiale, caseFinale, EDirection.NORTH);
 
-        new DeplacementDrone(drone).tourner(null);
+        new DeplacementDrone(drone).tourner(EDeplacement.A);
     }
 
 
-    @Test (expected = IllegalArgumentException.class)
-    public void testAtterrirAvecZEgaleAZero() {
+
+    //test methode atterir
+    @Test (expected = DeplacementException.class)
+    public void testAtterrirAvecZEgaleAZero() throws DeplacementException {
         System.out.println("testAtterrirAvecZEgaleAZero");
         Grille3D grille = new Grille3D(5,5,5);
         Case3D case_initiale = new Case3D(0,0,0);
@@ -154,7 +162,7 @@ public class TestDeplacementDrone {
     }
 
     @Test
-    public void testAtterrirAvecZSuperieurAZero() {
+    public void testAtterrirAvecZSuperieurAZero() throws DeplacementException {
         System.out.println("testatterrirAvecZSuperieurAZero");
         Grille3D grille = new Grille3D(5,5,5);
         Case3D case_initiale = new Case3D(0,0,0);
@@ -174,6 +182,8 @@ public class TestDeplacementDrone {
         Assert.assertEquals(0, drone.getCaseActuelle().getZ());
     }
 
+
+    //test methode descendre
     @Test (expected = DeplacementException.class)
     public void testDescendreAvecZEgaleAZero() throws DeplacementException {
         System.out.println("testDescendreAvecZEgaleAZero");
