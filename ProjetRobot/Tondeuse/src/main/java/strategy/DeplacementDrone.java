@@ -43,12 +43,9 @@ public class DeplacementDrone implements IDeplacement {
         if (diagonale == null) {
             throw new DeplacementException("Le déplacement diagonal ne peut pas être nul");
         }
-
-        for (int i = 0; i < diagonale.getNombreCases(); i++) {
-            int x = 0;
-            int y = 0;
-
-            switch (drone.getSens()) {
+        int x=0;
+        int y=0;
+        switch (drone.getSens()) {
                 case NORTH:
                     y = -1;
                     x = (diagonale == EDiagonale.AVANT_GAUCHE) ? -1 : 1;
@@ -82,7 +79,7 @@ public class DeplacementDrone implements IDeplacement {
 
             drone.setCaseActuelle(suivante);
         }
-    }
+
 
 
     public void deplacerCoordonnees(int x, int y, int z) throws DeplacementException {
@@ -107,9 +104,6 @@ public class DeplacementDrone implements IDeplacement {
             }
         }else if(z<altitudeActuelle){
             if(z==0){
-                while(drone.getCaseActuelle().getZ()>1){
-                    descendre();
-                }
                 atterrir();
             }else{
                 while(drone.getCaseActuelle().getZ()>z){
