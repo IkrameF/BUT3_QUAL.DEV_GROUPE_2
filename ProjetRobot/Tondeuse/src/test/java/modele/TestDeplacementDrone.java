@@ -264,6 +264,27 @@ public class TestDeplacementDrone {
         Assert.assertEquals(0, drone.getCaseActuelle().getZ());
     }
 
+    @Test
+    public void testAtterrirAuPointDeDepart() throws DeplacementException {
+        System.out.println("testAtterrirAuPointDeDepart");
+        Grille3D grille = new Grille3D(5,5,5);
+        Case3D caseInitiale = new Case3D(0,0,0);
+        Case3D caseFinale = new Case3D(3,3,3);
+
+        Drone drone = new Drone(grille, caseInitiale, caseFinale, EDirection.NORTH);
+
+        Case3D nouvelleCase = new Case3D(2, 2, 2);
+        drone.setCaseActuelle(nouvelleCase);
+
+        DeplacementDrone deplacementDrone = new DeplacementDrone(drone);
+
+        deplacementDrone.atterrir(true);
+
+        Assert.assertEquals(caseInitiale.getX(), drone.getCaseActuelle().getX());
+        Assert.assertEquals(caseInitiale.getY(), drone.getCaseActuelle().getY());
+        Assert.assertEquals(0, drone.getCaseActuelle().getZ());
+    }
+
 
     //test methode descendre
     @Test (expected = DeplacementException.class)

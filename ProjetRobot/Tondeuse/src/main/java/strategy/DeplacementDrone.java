@@ -211,7 +211,15 @@ public class DeplacementDrone implements IDeplacement {
         drone.setCaseActuelle(nvCase);
     }
 
-    public void allerPointDepart(){}
+    // Overloading pour atterir à la position initiale
+    public void atterrir(boolean atterrirInitiale) throws DeplacementException {
+        if (atterrirInitiale) {
+            Case3D caseCible = drone.getCaseInitiale();
+            this.deplacerCoordonnees(caseCible.getX(), caseCible.getY(), caseCible.getZ());
+        }else {
+            atterrir();
+        }
+    }
 
 
     private void deplacerADroite() {
