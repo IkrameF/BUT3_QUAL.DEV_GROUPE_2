@@ -96,35 +96,33 @@ public class DeplacementDrone implements IDeplacement {
                     "coordonnées hors périmètre: ("+ x+", " +y+", "+z+")");
         }
 
-        while(drone.getCaseActuelle().getZ()<z){
-            //appeler la methode monter()
-            Case3D actuelle=drone.getCaseActuelle();
-            Case3D suivante=new Case3D(actuelle.getX(), actuelle.getY(), actuelle.getZ()+1);
-
-            if (!drone.getGrille().estDansGrille(suivante)){
-                throw new DeplacementException("Montée impossible hors de la grille");
+        int altitudeActuelle = drone.getCaseActuelle().getZ();
+        if (z > altitudeActuelle){
+            if (altitudeActuelle==0){
+                decoller();
             }
-            drone.setCaseActuelle(suivante);
-        }
 
-        while(drone.getCaseActuelle().getZ()>z){
-            //appeler la methode descendre()
-            Case3D actuelle=drone.getCaseActuelle();
-            Case3D suivante=new Case3D(actuelle.getX(), actuelle.getY(), actuelle.getZ()-1);
-
-            if (!drone.getGrille().estDansGrille(suivante)){
-                throw new DeplacementException("Descente impossible hors de la grille");
+            while (drone.getCaseActuelle().getZ()<z){
+                monter();
             }
-            drone.setCaseActuelle(suivante);
+        }else if(z<altitudeActuelle){
+            if(z==0){
+                while(drone.getCaseActuelle().getZ()>1){
+                    descendre();
+                }
+                atterrir();
+            }else{
+                while(drone.getCaseActuelle().getZ()>z){
+                    descendre();
+                }
+            }
         }
-
-
 
         while(drone.getCaseActuelle().getX()!=x){
             EDirection direction=(x>drone.getCaseActuelle().getX()) ? EAST : WEST;
             //deplacer dans la direction voulue
             EDeplacement deplacement = obtenirRotationVers(direction);
-            if (deplacement != null) {
+            if (deplacement != null){
                 tourner(deplacement);
             }
 

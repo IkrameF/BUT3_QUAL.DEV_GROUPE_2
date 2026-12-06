@@ -67,6 +67,17 @@ public class TestDeplacementDrone {
     }
 
     @Test(expected = DeplacementException.class)
+    public void testDecollerQuandLaGrilleNAtteintPasZUn() throws DeplacementException {
+        Grille3D grille = new Grille3D(5, 5, 0);
+        Drone drone = new Drone(grille,
+                new Case3D(2, 3, 0),
+                new Case3D(3, 3, 0),
+                EDirection.NORTH);
+
+        new DeplacementDrone(drone).decoller();
+    }
+
+    @Test(expected = DeplacementException.class)
     public void testMonterAvecZEgaleAZero() throws DeplacementException {
         Grille3D grille = new Grille3D(5, 5, 5);
         Case3D caseInitiale = new Case3D(2, 3, 0);
@@ -247,6 +258,35 @@ public class TestDeplacementDrone {
         Assert.assertEquals(2, drone.getCaseActuelle().getX());
         Assert.assertEquals(3, drone.getCaseActuelle().getY());
         Assert.assertEquals(1, drone.getCaseActuelle().getZ());
+    }
+
+    @Test
+    public void testDeplacerCoordonneesDecollePuisMonte() throws DeplacementException {
+        Grille3D grille = new Grille3D(5,5,5);
+        Drone drone = new Drone(grille,
+                new Case3D(0,0,0),
+                new Case3D(3,3,3),
+                EDirection.NORTH);
+        DeplacementDrone deplacementDrone = new DeplacementDrone(drone);
+
+        deplacementDrone.deplacerCoordonnees(0,0,3);
+
+        Assert.assertEquals(3, drone.getCaseActuelle().getZ());
+    }
+
+    @Test
+    public void testDeplacerCoordonneesDescendPuisAtterrit() throws DeplacementException {
+        Grille3D grille = new Grille3D(5,5,5);
+        Drone drone = new Drone(grille,
+                new Case3D(0,0,0),
+                new Case3D(3,3,3),
+                EDirection.NORTH);
+        drone.setCaseActuelle(new Case3D(0,0,3));
+        DeplacementDrone deplacementDrone = new DeplacementDrone(drone);
+
+        deplacementDrone.deplacerCoordonnees(0,0,0);
+
+        Assert.assertEquals(0, drone.getCaseActuelle().getZ());
     }
 
     @Test
