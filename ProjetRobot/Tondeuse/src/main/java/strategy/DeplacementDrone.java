@@ -7,7 +7,7 @@ import exceptions.DeplacementException;
 import interfaces.IDeplacement;
 import modele.Drone;
 import modele.Case3D;
-
+import java.util.logging.Logger;
 import static enumerations.EDirection.EAST;
 import static enumerations.EDirection.NORTH;
 import static enumerations.EDirection.SOUTH;
@@ -15,6 +15,7 @@ import static enumerations.EDirection.WEST;
 
 public class DeplacementDrone implements IDeplacement {
     private final Drone drone;
+    private static final Logger LOGGER = Logger.getLogger(DeplacementDrone.class.getName());
 
     public DeplacementDrone(Drone drone) {
         this.drone = drone;
@@ -158,25 +159,54 @@ public class DeplacementDrone implements IDeplacement {
         }
     }
 
-    public void gererAltitude() {
 
+
+    public void monter() throws DeplacementException {
+        Case3D actuelle=drone.getCaseActuelle();
+
+
+        if(actuelle.getZ() == 0){
+            throw new DeplacementException("Si vous souhaitez decoller, utilisez la méthode decoller() s'il vous plaît");
+        }
+
+        Case3D suivante=new Case3D(actuelle.getX(), actuelle.getY(), actuelle.getZ()+1);
+
+        if(!drone.getGrille().estDansGrille(suivante)){
+            throw new DeplacementException("montée impossible: la position z = "+suivante.getZ()+ " est hors de la grille");
+        }
+
+        drone.setCaseActuelle(suivante);
     }
 
-    public void monter() {
+    public void descendre() throws DeplacementException {
+        Case3D actuelle = drone.getCaseActuelle();
 
+
+        if(actuelle.getZ() == 0){
+            throw new DeplacementException("Vous ne pouvez pas descendre plus (z=0)");
+        }
+
+        if(actuelle.getZ() == 1){
+            throw new DeplacementException("Si vous souhaitez atterir, utilisez la méthode atterrir() s'il vous plaît");
+        }
+
+        Case3D suivante = new Case3D(actuelle.getX(), actuelle.getY(), actuelle.getZ()-1);
+
+        drone.setCaseActuelle(suivante);
     }
 
-    public void descendre() {
+    public void decoller() throws DeplacementException {
+        if(drone.getCaseActuelle().getZ()!=0){
+            throw new DeplacementException("Le drone est deja dans les airs");
+        }
 
+        Case3D nvCase=new Case3D(drone.getCaseActuelle().getX(), drone.getCaseActuelle().getY(),1);
+        drone.setCaseActuelle(nvCase);
     }
 
-    public void decoler(){
-
-    }
-
-    public void atterrir(){
+    public void atterrir() throws DeplacementException{
         if(drone.getCaseActuelle().getZ() == 0){
-            throw new IllegalArgumentException("Le drone a déjà atterri");
+            throw new DeplacementException("Le drone a déjà atterri");
         }
 
         Case3D nvCase = new Case3D(drone.getCaseActuelle().getX(), drone.getCaseActuelle().getY(), 0);
@@ -184,32 +214,6 @@ public class DeplacementDrone implements IDeplacement {
     }
 
     public void allerPointDepart(){}
-
-
-
-     public void tourner(EDeplacement sens)throws DeplacementException {
-       if (sens == null) {
-           throw new DeplacementException("La rotation ne peut pas être nulle");
-       }
-
-
-       switch (sens) {
-           case D:
-               deplacerADroite();
-               break;
-           case G:
-               deplacerAGauche();
-               break;
-           default:
-               throw new DeplacementException("Rotation invalide: "+ sens);
-       }
-
-
-}
-
-    public void volStationnaire(){
-
-    }
 
 
     private void deplacerADroite() {
@@ -278,6 +282,23 @@ public class DeplacementDrone implements IDeplacement {
     }
 
 
+
+
+    public void tourner(EDeplacement sens)throws DeplacementException {
+
+        switch (sens) {
+            case D:
+                deplacerADroite();
+                break;
+            case G:
+                deplacerAGauche();
+                break;
+            default:
+                throw new DeplacementException("Rotation invalide: " + sens + " (mettre D pour la droite et G pour la gauche)");
+        }
+    }
+
+
     //methode pour obtenir la rotation (droite ou gauche) selon la direction
     private EDeplacement obtenirRotationVers(EDirection direction) throws DeplacementException {
          if (direction == null) {
@@ -289,6 +310,7 @@ public class DeplacementDrone implements IDeplacement {
              return null;
          }
 
+
          if ((sensActuel == NORTH && direction == EAST)
                  || (sensActuel == EAST && direction == SOUTH)
                  || (sensActuel == SOUTH && direction == WEST)
@@ -299,6 +321,10 @@ public class DeplacementDrone implements IDeplacement {
          return EDeplacement.G;
      }
 
+
+    public void volStationnaire(){
+        LOGGER.info("Vol stationnaire");
+    }
 
 
 
