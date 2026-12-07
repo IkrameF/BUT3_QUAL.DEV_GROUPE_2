@@ -3,6 +3,9 @@ name: CI Java - SonarQube Cloud
 
 on:
   push:
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -13,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Recuperation du code source1
+      - name: Recuperation du code source
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -29,6 +32,7 @@ jobs:
         run: mvn -B clean verify
 
       - name: Analyse SonarQube Cloud
+        if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
