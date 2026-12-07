@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tondeuse.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Robot</a> &gt; <a href="index.source.html" class="el_package">modele</a> &gt; <span class="el_source">Tondeuse.java</span></div><h1>Tondeuse.java</h1><pre class="source lang-java linenums">package modele;
+
+import enumerations.EDirection;
+import interfaces.IRobot;
+
+/***
+ * Attention n'est pas SOLID (SRP).
+ * A créer une classe manager.
+ * @author stephane.joyeux
+ *
+ */
+public class Tondeuse implements IRobot {
+
+	// Une tondeuse se déplace sur une pelouse.
+	private Grille pelouse;
+
+	// Départ de la tondeuse :
+	private Case caseDepart;
+
+	// Arrivée :
+	private Case caseFinale;
+
+	// Sens de la tondeuse :
+	private EDirection sens;
+
+	public Case getCaseFinale() {
+<span class="fc" id="L27">		return caseFinale;</span>
+	}
+	public EDirection getSens() {
+<span class="fc" id="L30">		return sens;</span>
+	}
+
+<span class="fc" id="L33">	public Tondeuse(int lignes, int colonnes, int posX, int posY, EDirection sens) {</span>
+<span class="fc" id="L34">		this.setGrille(new Grille(lignes, colonnes));</span>
+<span class="fc" id="L35">		this.caseDepart = this.getGrille().getCase(posX, posY);</span>
+<span class="fc" id="L36">		this.caseFinale = this.getGrille().getCase(posX, posY);</span>
+<span class="fc" id="L37">		this.setCaseFinale(this.getGrille().getCase(posX, posY));</span>
+<span class="fc" id="L38">		this.setSens(sens);</span>
+<span class="fc" id="L39">	}</span>
+
+	@Override
+	public String toString() {
+<span class="nc" id="L43">		return &quot;Ma position finale est X = &quot; + this.getCaseFinale().getX() + &quot;, Y = &quot; + this.getCaseFinale().getY()</span>
+<span class="nc" id="L44">				+ &quot; et je suis orientée : &quot; + this.getSens();</span>
+	}
+
+	public void setSens(EDirection sens) {
+<span class="fc" id="L48">		this.sens = sens;</span>
+<span class="fc" id="L49">	}</span>
+
+	public void setCaseFinale(Case caseFinale) {
+<span class="fc" id="L52">		this.caseFinale = caseFinale;</span>
+<span class="fc" id="L53">	}</span>
+
+
+	public Grille getGrille() {
+<span class="fc" id="L57">		return pelouse;</span>
+	}
+
+	public void setGrille(Grille pelouse) {
+<span class="fc" id="L61">		this.pelouse = pelouse;</span>
+<span class="fc" id="L62">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

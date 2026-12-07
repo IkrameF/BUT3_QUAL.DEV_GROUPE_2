@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="modele.TestTondeuse" time="0.0" tests="2" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="sun.desktop" value="windows"/>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
+    <property name="java.specification.version" value="11"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Travail\IUT\_2026_2027-BUT\BUT3-QUALDEV\Groupe1\_02_Groupe2\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\target\test-classes;C:\Travail\IUT\_2026_2027-BUT\BUT3-QUALDEV\Groupe1\_02_Groupe2\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\target\classes;C:\Users\stephane.joyeux\.m2\repository\junit\junit\4.4\junit-4.4.jar;C:\Users\stephane.joyeux\.m2\repository\org\mockito\mockito-all\1.10.19\mockito-all-1.10.19.jar;"/>
+    <property name="java.vm.vendor" value="Microsoft"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://www.microsoft.com"/>
+    <property name="user.timezone" value="Europe/Paris"/>
+    <property name="java.vm.specification.version" value="11"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="user.country" value="FR"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="C:\Users\stephane.joyeux\.jdks\ms-11.0.33.1\bin"/>
+    <property name="sun.java.command" value="C:\Users\stephane.joyeux\AppData\Local\Temp\surefire1700454073130725155\surefirebooter-20261207104400301_3.jar C:\Users\stephane.joyeux\AppData\Local\Temp\surefire1700454073130725155 2026-12-07T10-43-59_874-jvmRun1 surefire-20261207104400301_1tmp surefire_0-20261207104400301_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Travail\IUT\_2026_2027-BUT\BUT3-QUALDEV\Groupe1\_02_Groupe2\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\target\test-classes;C:\Travail\IUT\_2026_2027-BUT\BUT3-QUALDEV\Groupe1\_02_Groupe2\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot\target\classes;C:\Users\stephane.joyeux\.m2\repository\junit\junit\4.4\junit-4.4.jar;C:\Users\stephane.joyeux\.m2\repository\org\mockito\mockito-all\1.10.19\mockito-all-1.10.19.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\stephane.joyeux"/>
+    <property name="user.language" value="fr"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\Users\stephane.joyeux\.jdks\ms-11.0.33.1"/>
+    <property name="file.separator" value="\"/>
+    <property name="style.color" value="always"/>
+    <property name="basedir" value="C:\Travail\IUT\_2026_2027-BUT\BUT3-QUALDEV\Groupe1\_02_Groupe2\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
+    <property name="surefire.real.class.path" value="C:\Users\stephane.joyeux\AppData\Local\Temp\surefire1700454073130725155\surefirebooter-20261207104400301_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="11.0.33.1+1-LTS"/>
+    <property name="user.name" value="stephane.joyeux"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Microsoft-16059568"/>
+    <property name="maven.ext.class.path" value="C:\Users\stephane.joyeux\AppData\Local\Programs\IntelliJ IDEA 2026.2.3\plugins\maven-plugin\lib\intellij.maven.rt\maven-event-listener.jar"/>
+    <property name="localRepository" value="C:\Users\stephane.joyeux\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/microsoft/openjdk/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\STEPHA~1.JOY\AppData\Local\Temp\"/>
+    <property name="idea.version" value="2026.2.3"/>
+    <property name="java.version" value="11.0.33.1"/>
+    <property name="user.dir" value="C:\Travail\IUT\_2026_2027-BUT\BUT3-QUALDEV\Groupe1\_02_Groupe2\BUT3_QUAL.DEV_GROUPE_2\ProjetRobot"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="jansi.passthrough" value="true"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="java.library.path" value="C:\Users\stephane.joyeux\.jdks\ms-11.0.33.1\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Windows\system32;C:\Program Files\TortoiseGit\bin;C:\Program Files\Git\cmd;C:\Program Files\WSL\;C:\Users\stephane.joyeux\AppData\Local\Microsoft\WindowsApps;;C:\Users\stephane.joyeux\AppData\Local\Programs\DockerDesktop\resources\bin;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Microsoft"/>
+    <property name="java.vm.version" value="11.0.33.1+1-LTS"/>
+    <property name="java.specification.maintenance.version" value="3"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="C:\Users\stephane.joyeux\.m2\repository"/>
+    <property name="java.class.version" value="55.0"/>
+  </properties>
+  <testcase name="testDeplacementTondeuse" classname="modele.TestTondeuse" time="0.0"/>
+  <testcase name="testUnAutreDeplacementTondeuse" classname="modele.TestTondeuse" time="0.0"/>
+</testsuite>
