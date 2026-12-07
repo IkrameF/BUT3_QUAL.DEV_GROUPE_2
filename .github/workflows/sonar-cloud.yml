@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Recuperation du code source
+      - name: Recuperation du code source1
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
